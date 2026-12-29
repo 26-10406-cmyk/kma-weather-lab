@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="기상청 API허브 데이터를 탐색하는 학생용 기상 데이터 대시보드">
+  <title>KMA WEATHER LAB — Weather Data Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="KMA Weather Lab 홈">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>KMA</b><small>WEATHER LAB</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="주 메뉴">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#data-grid"><span class="nav-icon">⌁</span> Data explorer</a>
+        <a class="nav-item" href="#about"><span class="nav-icon">ⓘ</span> About project</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">DATA SOURCE</div>
+        <div class="source-mini"><span class="status-dot"></span><span><b>KMA API HUB</b><small>공식 데이터 포털</small></span></div>
+        <a class="docs-link" href="https://apihub.kma.go.kr/" target="_blank" rel="noreferrer">API허브 열기 ↗</a>
+        <div class="sidebar-foot">STUDENT WEATHER PROJECT<br>BUILT FOR EXPLORATION</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">WORKSPACE <span>/</span> <b>OVERVIEW</b></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> DEMO DATA</span>
+          <button class="key-button" id="open-key"><span>⌘</span> API 인증키 설정</button>
+          <button class="mobile-menu" id="mobile-menu" aria-label="메뉴 열기">☰</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> KOREA METEOROLOGICAL DATA</div>
+          <h1>Weather, in<br><em>every dimension.</em></h1>
+          <p class="welcome-copy">기상 데이터를 한눈에 탐색하고, 날씨 뒤에 숨은 패턴을 발견해 보세요.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="planet"><div class="planet-shine"></div><div class="planet-land"></div></div>
+          <div class="hero-cross">+</div><div class="hero-coord">35°52' N<br>128°36' E</div>
+          <div class="hero-tag">ATMOSPHERE / 01</div>
+        </div>
+      </section>
+
+      <section class="section-head">
+        <div><div class="eyebrow">LIVE DATA CATEGORIES</div><h2>Explore the atmosphere<span class="blue-dot">.</span></h2></div>
+        <div class="section-meta"><span class="live-indicator"></span> 7 DATA MODULES <span class="meta-divider">/</span> KMA</div>
+      </section>
+
+      <section class="data-grid" id="data-grid">
+        <article class="data-card featured" data-module="surface">
+          <div class="card-top"><span class="card-icon">◉</span><span class="card-index">01 / ATMOSPHERE</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>지상관측</h3><span class="en-title">SURFACE</span></div>
+          <p>전국 관측소에서 측정한 지표 부근의 기상 상태</p>
+          <div class="metric-row"><div><strong>기온</strong><small>Temperature</small></div><div><strong>습도</strong><small>Humidity</small></div><div><strong>풍속</strong><small>Wind</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">관측 항목 <span>DEMO PREVIEW</span></div><div class="detail-chips"><span>기온 · °C</span><span>상대습도 · %</span><span>풍속 · m/s</span><span>강수량 · mm</span><span>기압 · hPa</span></div><p>관측 지점과 시간에 따라 값이 달라집니다. API 연결 후 실제 관측 자료를 표시할 수 있습니다.</p></div>
+        </article>
+
+        <article class="data-card" data-module="ocean">
+          <div class="card-top"><span class="card-icon">≋</span><span class="card-index">02 / OCEAN</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>해양관측</h3><span class="en-title">OCEAN</span></div>
+          <p>바다의 상태와 해양 기상 변화를 관측합니다.</p>
+          <div class="metric-row"><div><strong>파고</strong><small>Wave height</small></div><div><strong>수온</strong><small>Sea temp.</small></div><div><strong>파향</strong><small>Direction</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">관측 항목 <span>DATA GUIDE</span></div><div class="detail-chips"><span>유의파고 · m</span><span>파주기 · sec</span><span>파향 · °</span><span>수온 · °C</span><span>해상풍 · m/s</span></div><p>부이 및 연안 관측 자료를 활용해 해양 상태를 분석합니다.</p></div>
+        </article>
+
+        <article class="data-card" data-module="radar">
+          <div class="card-top"><span class="card-icon">◎</span><span class="card-index">03 / RADAR</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>레이더</h3><span class="en-title">RADAR</span></div>
+          <p>강수 에코의 분포와 이동 특성을 살펴봅니다.</p>
+          <div class="metric-row"><div><strong>강수영역</strong><small>Coverage</small></div><div><strong>강도</strong><small>Intensity</small></div><div><strong>이동</strong><small>Motion</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">자료 안내 <span>DATA GUIDE</span></div><div class="detail-chips"><span>레이더 반사도</span><span>강수 추정</span><span>합성 영상</span><span>에코 이동</span></div><p>레이더 영상은 시간에 따른 강수 구역의 발달과 이동을 파악하는 데 유용합니다.</p></div>
+        </article>
+
+        <article class="data-card" data-module="satellite">
+          <div class="card-top"><span class="card-icon">◌</span><span class="card-index">04 / SATELLITE</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>위성</h3><span class="en-title">SATELLITE</span></div>
+          <p>천리안 위성 영상으로 구름과 대기를 관찰합니다.</p>
+          <div class="metric-row"><div><strong>천리안</strong><small>GK2A</small></div><div><strong>적외</strong><small>Infrared</small></div><div><strong>가시</strong><small>Visible</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">영상 종류 <span>DATA GUIDE</span></div><div class="detail-chips"><span>가시영상</span><span>적외영상</span><span>수증기영상</span><span>RGB 합성</span></div><p>영상 종류별 특징을 비교하면 구름의 높이와 수증기 분포 등을 이해할 수 있습니다.</p></div>
+        </article>
+
+        <article class="data-card" data-module="typhoon">
+          <div class="card-top"><span class="card-icon">⟲</span><span class="card-index">05 / TROPICAL</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>태풍</h3><span class="en-title">TYPHOON</span></div>
+          <p>열대저기압의 위치와 이동 경로 정보를 확인합니다.</p>
+          <div class="metric-row"><div><strong>위치</strong><small>Position</small></div><div><strong>경로</strong><small>Track</small></div><div><strong>강도</strong><small>Intensity</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">분석 항목 <span>DATA GUIDE</span></div><div class="detail-chips"><span>중심 위치</span><span>이동 방향</span><span>중심 기압</span><span>최대풍속</span></div><p>태풍 정보는 발표 시각과 예보 갱신 시각을 함께 확인해야 합니다.</p></div>
+        </article>
+
+        <article class="data-card" data-module="forecast">
+          <div class="card-top"><span class="card-icon">⌁</span><span class="card-index">06 / FORECAST</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>예·특보</h3><span class="en-title">FORECAST</span></div>
+          <p>날씨 예보와 기상특보 발표 정보를 살펴봅니다.</p>
+          <div class="metric-row"><div><strong>단기</strong><small>Short-term</small></div><div><strong>중기</strong><small>Mid-term</small></div><div><strong>특보</strong><small>Warning</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">자료 종류 <span>DATA GUIDE</span></div><div class="detail-chips"><span>초단기예보</span><span>단기예보</span><span>중기예보</span><span>기상특보</span></div><p>예보와 특보는 발표 시각 및 대상 지역을 기준으로 확인하세요.</p></div>
+        </article>
+
+        <article class="data-card" data-module="aviation">
+          <div class="card-top"><span class="card-icon">✣</span><span class="card-index">07 / AVIATION</span><span class="card-arrow">↗</span></div>
+          <div class="card-title-row"><h3>항공기상</h3><span class="en-title">AVIATION</span></div>
+          <p>공항 주변의 기상 관측과 항공 예보를 확인합니다.</p>
+          <div class="metric-row"><div><strong>METAR</strong><small>Report</small></div><div><strong>공항</strong><small>Airport</small></div><div><strong>예보</strong><small>Forecast</small></div></div>
+          <button class="expand-button" aria-expanded="false">데이터 탐색 <span>＋</span></button>
+          <div class="card-detail" hidden><div class="detail-heading">자료 종류 <span>DATA GUIDE</span></div><div class="detail-chips"><span>METAR</span><span>SPECI</span><span>TAF</span><span>공항 관측</span></div><p>항공기상 정보는 실제 운항 판단이 아닌 학습 및 데이터 탐색 목적으로 활용하세요.</p></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="about">
+        <div class="info-panel">
+          <div class="panel-kicker">HOW IT WORKS / 01</div>
+          <h3>From raw data<br>to real discovery.</h3>
+          <p>기상청 API허브에서 제공하는 관측·예보 자료를 연결해 나만의 기상 데이터 실험실을 만들어 보세요.</p>
+          <a href="https://apihub.kma.go.kr/" target="_blank" rel="noreferrer">기상청 API허브 바로가기 ↗</a>
+        </div>
+        <div class="steps-panel">
+          <div class="panel-kicker">GETTING STARTED</div>
+          <div class="step"><span>01</span><div><b>인증키 발급</b><small>기상청 API허브에서 활용 신청</small></div><span class="step-state">START</span></div>
+          <div class="step"><span>02</span><div><b>데이터 선택</b><small>관측·위성·레이더 등 API 선택</small></div><span class="step-state">EXPLORE</span></div>
+          <div class="step"><span>03</span><div><b>분석 시작</b><small>시간과 지역에 따른 변화 탐색</small></div><span class="step-state">DISCOVER</span></div>
+        </div>
+      </section>
+      <footer><span>© 2026 KMA WEATHER LAB</span><span>MADE FOR CURIOUS MINDS <b>✳</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="key-modal" hidden>
+    <section class="key-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="close-key" aria-label="닫기">×</button>
+      <div class="eyebrow"><span class="eyebrow-line"></span> CONNECTION SETTINGS</div>
+      <h2 id="modal-title">API 인증키 설정<span class="blue-dot">.</span></h2>
+      <p class="modal-copy">기상청 API허브에서 발급받은 인증키를 입력해 연결 준비를 할 수 있습니다.</p>
+      <label for="api-key">SERVICE KEY</label>
+      <div class="key-input-wrap"><input id="api-key" type="password" placeholder="인증키를 입력하세요" autocomplete="off"><button id="toggle-key" type="button">표시</button></div>
+      <div class="security-note"><span>ⓘ</span> 이 데모는 입력한 키를 저장하거나 서버로 전송하지 않습니다. 실제 API 연결 시에는 키를 프론트엔드 코드에 넣지 말고 서버 환경변수와 프록시를 사용하세요.</div>
+      <div class="modal-actions"><button class="secondary-button" id="clear-key">초기화</button><button class="primary-button" id="check-key">입력 확인</button></div>
+      <p class="key-status" id="key-status" aria-live="polite">상태: 연결 전 · DEMO MODE</p>
+      <a class="modal-docs" href="https://apihub.kma.go.kr/" target="_blank" rel="noreferrer">기상청 API허브에서 인증키 발급 ↗</a>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
